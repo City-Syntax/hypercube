@@ -61,6 +61,10 @@ def create_3d_buildings(shapefile_path, output_base_path, show_plot):
     # Calculate the center of all buildings
     all_points = np.concatenate([mesh.points for mesh in meshes if mesh is not None])
     center_of_all_buildings = np.mean(all_points, axis=0)
+    # Centre in plan only. calculate_segment_center subtracts x and y from the points the rays start from
+    # and keeps their true height, so the meshes must keep theirs too. With the mean z subtracted as well,
+    # every building sat half the mean building height below the ray origins and blocked too few rays.
+    center_of_all_buildings[2] = 0
     print(f"\nCenter of all buildings: {center_of_all_buildings}")
     print("Normalizing individual meshes...")
 
